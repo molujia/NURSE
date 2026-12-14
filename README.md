@@ -1,10 +1,40 @@
 # NURSE
 
-NURSE localizes suspected root services in microservice incidents and produces evidence-linked investigation reports. Version 0.2.0 is the baseline for subsequent experiments. Its default `sre` profile computes initial rankings from sustained telemetry shifts. An optional agent proposes checks that NURSE evaluates on separate confirmation windows.
+NURSE localizes root causes in microservice incidents and preserves the evidence behind its rankings. The **2026-12-14 research freeze** is an interim version of the multimodal localizer for service and host incidents.
 
-## Setup and data
+## Frozen localization workflow
 
-Run the commands below from the repository root with Python 3.10 or later. The core uses the Python standard library. Download and extract RCAEval RE1-TT. Point the CLI to the directory containing the fault-scenario folders. Each case directory contains `simple_data.csv` and `inject_time.txt`. [RCAEval project](https://github.com/phamquiluan/RCAEval) · [Dataset files](https://zenodo.org/records/14590730)
+NURSE ranks candidates using shifts and residuals in healthy and incident telemetry. The evidence attribution branch checks whether an observation at one service supports a named dependency, while preserving the original observer. The causal Bayesian network compares competing propagation explanations using parameters qualified on controlled development windows. Qualified rules and model choices are frozen before ranking. Incident-time ranking is deterministic and makes zero LLM requests.
+
+Run the tests from the repository root with Python 3.12. The [snapshot replay guide](docs/frozen-localization.md) describes the input contract and the different requirements for statistical ranking and reference evidence.
+
+~~~bash
+python -B -m unittest discover -s tests
+python -B -m nurse_stat_neural.frozen --help
+~~~
+
+## Frozen evaluation
+
+Top-k entries are hit counts over the same 120 registered cases per benchmark. OpenAI and DeepSeek identify the model used during offline profile selection. The AIOpsLab results use different qualified reference options. On SREGym the newly qualified protocol rules abstained on all 120 cases, and the full rankings in all four arms matched the prior SREGym freeze.
+
+| Benchmark | Frozen configuration | Top-1 | Top-3 | Top-5 | MRR |
+| --- | --- | ---: | ---: | ---: | ---: |
+| SREGym | Shared reference | 95 | 101 | 106 | 0.83245 |
+| AIOpsLab | OpenAI | 70 | 92 | 101 | 0.69574 |
+| AIOpsLab | DeepSeek | 72 | 93 | 101 | 0.70796 |
+
+The [aggregate receipt](benchmarks/frozen-20261214.json) includes the initial order, both individual branches and the combined result. The AIOpsLab cohort was used to investigate coverage gaps and then replayed in full. These scores describe replay on that cohort.
+
+## Dataset availability
+
+| Snapshot dataset | Download |
+| --- | --- |
+| SREGym | |
+| AIOpsLab | |
+
+## Earlier RE1-TT experiment (v0.2.0)
+
+Run the legacy experiment from the repository root with Python 3.10 or later. Download and extract RCAEval RE1-TT. Point the CLI to the directory containing the fault-scenario folders. Each case directory contains `simple_data.csv` and `inject_time.txt`. [RCAEval project](https://github.com/phamquiluan/RCAEval) · [Dataset files](https://zenodo.org/records/14590730)
 
 ```bash
 RE1_TT=/path/to/RE1-TT
@@ -20,7 +50,7 @@ python -B -m nurse_stat_neural trial --dataset "$RE1_TT" \
   --provider fixture --ranking-profile legacy --out results/pilot
 ```
 
-## Reproduce the RE1-TT evaluation
+### Reproduce the RE1-TT evaluation
 
 NURSE uses the first 62 cases chronologically for development. It evaluates the later cases after excluding the six cases already inspected in the trial, leaving 57 cases. The benchmark supplies the injection timestamp as the incident anchor and uses the root service label for scoring. [Excluded trial cases](benchmarks/re1-tt-exclusions.json)
 

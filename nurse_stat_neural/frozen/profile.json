@@ -1,0 +1,187 @@
+{
+  "aiopslab_reference_options": {
+    "deepseek": {
+      "choice": "balance",
+      "model": "deepseek-flash",
+      "parameters": {
+        "log_margin": 0.15,
+        "min_events": 3,
+        "rate": 0.2
+      }
+    },
+    "openai": {
+      "choice": "conservative",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "parameters": {
+        "log_margin": 0.25,
+        "min_events": 4,
+        "rate": 0.3
+      }
+    }
+  },
+  "attribution": {
+    "min_events": 3,
+    "min_events_per_observer": 1,
+    "min_observers": 1,
+    "qualification_refs": [
+      "4e0977a204cf61ccf34952aee00c71588b0ecec2328d4ad703db319c4c39b2d9",
+      "4a322801d06001e629e3dbe92656d85636f9d048cfa8bceb70f02e85c2346f7b",
+      "4e0977a204cf61ccf34952aee00c71588b0ecec2328d4ad703db319c4c39b2d9#identity-fields-removed"
+    ],
+    "signal": "typed_store_rejection"
+  },
+  "freeze": "2026-12-14",
+  "propagation": {
+    "effects": {
+      "D_caller": [
+        "Y_failure",
+        "Y_drift"
+      ],
+      "D_peer": [
+        "Y_failure",
+        "Y_terminal"
+      ]
+    },
+    "margin": 0.1,
+    "references": [
+      "2e0352b4686e3fb47fda559dbd77fd389e4d08dba41c743d1a3776996f7d6906",
+      "4a322801d06001e629e3dbe92656d85636f9d048cfa8bceb70f02e85c2346f7b",
+      "58347d6ca4bfe5dc11a3aa62488be6449098c360030d26ff1b1229d07a141c70"
+    ],
+    "sources": {
+      "caller": "D_caller",
+      "peer": "D_peer"
+    },
+    "tables": {
+      "D_caller": {
+        "parents": [],
+        "states": [
+          {
+            "blocks": 1,
+            "p": 0.2,
+            "parent_values": [],
+            "windows": 3
+          }
+        ]
+      },
+      "D_peer": {
+        "parents": [],
+        "states": [
+          {
+            "blocks": 1,
+            "p": 0.2,
+            "parent_values": [],
+            "windows": 3
+          }
+        ]
+      },
+      "Y_drift": {
+        "parents": [
+          "D_caller",
+          "D_peer"
+        ],
+        "states": [
+          {
+            "blocks": 1,
+            "p": 0.25,
+            "parent_values": [
+              false,
+              false
+            ],
+            "windows": 2
+          },
+          {
+            "blocks": 1,
+            "p": 0.3333333333333333,
+            "parent_values": [
+              false,
+              true
+            ],
+            "windows": 1
+          },
+          {
+            "blocks": 1,
+            "p": 0.6666666666666666,
+            "parent_values": [
+              true,
+              false
+            ],
+            "windows": 1
+          }
+        ]
+      },
+      "Y_failure": {
+        "parents": [
+          "D_caller",
+          "D_peer"
+        ],
+        "states": [
+          {
+            "blocks": 1,
+            "p": 0.25,
+            "parent_values": [
+              false,
+              false
+            ],
+            "windows": 2
+          },
+          {
+            "blocks": 1,
+            "p": 0.6666666666666666,
+            "parent_values": [
+              false,
+              true
+            ],
+            "windows": 1
+          },
+          {
+            "blocks": 1,
+            "p": 0.6666666666666666,
+            "parent_values": [
+              true,
+              false
+            ],
+            "windows": 1
+          }
+        ]
+      },
+      "Y_terminal": {
+        "parents": [
+          "D_caller",
+          "D_peer"
+        ],
+        "states": [
+          {
+            "blocks": 1,
+            "p": 0.25,
+            "parent_values": [
+              false,
+              false
+            ],
+            "windows": 2
+          },
+          {
+            "blocks": 1,
+            "p": 0.6666666666666666,
+            "parent_values": [
+              false,
+              true
+            ],
+            "windows": 1
+          },
+          {
+            "blocks": 1,
+            "p": 0.3333333333333333,
+            "parent_values": [
+              true,
+              false
+            ],
+            "windows": 1
+          }
+        ]
+      }
+    }
+  },
+  "protocol_source_profile_sha256": "32ed8300540dfe8dbb5dea46450158468afc9538be94c0b642b4dacc5f60f06c",
+  "reference_engine_revision": "353b0dfed9222cc7bc8886476ef7a34c6ad3e8fe"
+}
