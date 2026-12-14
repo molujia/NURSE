@@ -4,7 +4,7 @@ from dataclasses import asdict, replace
 from pathlib import Path
 
 from .protocol_evidence import MIN_LOGS, load, rpc_evidence, storage_evidence, window
-from .nurse_unified_cbn import Trial, ablations, explain, qualify_cbn
+from .nurse_unified_cbn import Trial, assemble_ranking, explain, qualify_cbn
 from .nurse_unified_evidence import (
     Decision, IdentityControl, Observation, Verdict, attribute, qualify_attribution,
 )
@@ -165,6 +165,7 @@ def rank(case_id, initial, reference, active, rule, cbn, prior=None):
     for label, proposed in extra.items():
         previous = deserialize(prior[label]) if label in prior else None
         decisions[label] = previous if previous and previous.verdict == Verdict.SUPPORTED else proposed
-    return {"rankings": ablations(initial, decisions["attribution"], decisions["propagation"]),
-            **{label: serialize(decision) for label, decision in decisions.items()},
-            "new_decisions": {label: serialize(decision) for label, decision in extra.items()}}
+    return assemble_ranking(initial, decisions["attribution"], decisions["propagation"]) | {
+        **{label: serialize(decision) for label, decision in decisions.items()},
+        "new_decisions": {label: serialize(decision) for label, decision in extra.items()},
+    }

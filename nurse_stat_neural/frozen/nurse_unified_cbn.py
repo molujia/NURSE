@@ -158,6 +158,11 @@ def explain(profile, context, candidates, *, log_margin, references):
     return Decision(Verdict.SUPPORTED, candidate, "unique_supported_intervention_explanation", tuple(sorted(references)))
 
 
+def _competing_support(attribution, propagation):
+    return (attribution.verdict == propagation.verdict == Verdict.SUPPORTED
+            and attribution.candidate != propagation.candidate)
+
+
 def ablations(initial, attribution, propagation):
     """Use identical eligible candidates and never accumulate credit for the same observation."""
     def promoted(decision):
@@ -168,9 +173,28 @@ def ablations(initial, attribution, propagation):
     initial = tuple(initial)
     attr = promoted(attribution)
     causal = promoted(propagation)
-    if attribution.verdict == propagation.verdict == Verdict.SUPPORTED:
-        # Conflicting conclusions should not silently fall back to either branch.
-        combined = attr if attribution.candidate == propagation.candidate else initial
+    if _competing_support(attribution, propagation):
+        combined = initial
     else:
         combined = attr if attribution.verdict == Verdict.SUPPORTED else causal
     return {"empty": initial, "attribution": attr, "propagation": causal, "both": combined}
+
+
+def assemble_ranking(initial, attribution, propagation):
+    """Return the frozen rankings and record any unresolved inter-branch conflict."""
+    result = {"rankings": ablations(initial, attribution, propagation)}
+    if _competing_support(attribution, propagation):
+        result["explanation"] = {
+            "status": "conflicting_branch_support",
+            "resolution": "retain_initial_order",
+            "summary": (
+                f"Evidence attribution supports {attribution.candidate!r} and propagation supports "
+                f"{propagation.candidate!r}. The combined ranking retains the statistical order."
+            ),
+            "competing_support": {
+                branch: {"candidate": decision.candidate, "reason": decision.reason,
+                         "references": list(decision.references)}
+                for branch, decision in (("attribution", attribution), ("propagation", propagation))
+            },
+        }
+    return result

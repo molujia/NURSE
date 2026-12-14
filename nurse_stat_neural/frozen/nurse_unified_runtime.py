@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from .nurse_unified_cbn import CausalProfile, ablations, explain
+from .nurse_unified_cbn import CausalProfile, assemble_ranking, explain
 from .nurse_unified_evidence import AttributionRule, Decision, Verdict, attribute
 
 
@@ -56,8 +56,9 @@ def rank_evidence(case_id, initial, index, plan, *, reference, incident, normal_
     active = tuple(row for row in index.available(case_id, *incident) if row.available_at < incident[1])
     attribution = attribution_decision(plan.attribution, normal, active, initial, normal_covered)
     propagation = propagation_decision(plan, active, initial)
-    return {"rankings": ablations(initial, attribution, propagation),
-            "attribution": attribution, "propagation": propagation}
+    return assemble_ranking(initial, attribution, propagation) | {
+        "attribution": attribution, "propagation": propagation,
+    }
 
 
 def evaluate_case(case_id, case, index, plan, *, normal_covered):

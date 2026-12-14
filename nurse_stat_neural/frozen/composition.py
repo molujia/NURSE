@@ -21,3 +21,27 @@ def choose_evidenced_order(legacy, qualified, initial):
     if tuple(initial) != qualified:
         return list(qualified), "additional_verified_evidence"
     return previous, "no_rule_applied"
+
+
+def apply_reference_rankings(result, legacy, initial):
+    """Preserve the reference precedence in both the final order and its explanation."""
+    selected = {arm: choose_evidenced_order(legacy[arm], order, initial)
+                for arm, order in result["rankings"].items()}
+    output = result | {"rankings": {arm: order for arm, (order, _) in selected.items()}}
+    combined_source = selected["both"][1]
+    explanation = result.get("explanation")
+    if explanation and combined_source in {"calibrated_evidence", "prior_conflict"}:
+        explanation = explanation | {
+            "resolution": "retain_reference_order",
+            "reference_selection": combined_source,
+            "summary": "The branches disagree. The combined ranking follows the frozen reference order.",
+        }
+    if legacy["both"].get("abstention") == "COMPETING_CANDIDATES":
+        explanation = (explanation or {
+            "status": "reference_competing_candidates",
+            "resolution": "retain_reference_order",
+            "summary": "The frozen reference recorded competing candidates and retained its reference order.",
+        }) | {"reference_abstention": "COMPETING_CANDIDATES"}
+    if explanation:
+        output["explanation"] = explanation
+    return output

@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from . import PROFILE_PATH, load_profile
-from .composition import choose_evidenced_order
+from .composition import apply_reference_rankings
 from .protocol_evidence import load
 from .runtime import rank, read_pair
 
@@ -45,9 +45,7 @@ def main():
     reference, incident = read_pair(args.snapshot) if args.scope == "service" else (None, None)
     result = rank(args.case_id, initial, reference, incident, rule, causal, prior)
     if args.legacy_arms:
-        legacy = load(args.legacy_arms)
-        result["rankings"] = {arm: choose_evidenced_order(legacy[arm], order, initial)[0]
-                              for arm, order in result["rankings"].items()}
+        result = apply_reference_rankings(result, load(args.legacy_arms), initial)
     print(json.dumps(result | {"scope": args.scope, "provider_calls": 0}, allow_nan=False))
 
 
