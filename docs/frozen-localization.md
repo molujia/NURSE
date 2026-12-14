@@ -28,6 +28,8 @@ The parser keeps spans that complete in the selected window, deduplicates them b
 
 ## Reference evidence and evaluation
 
+The [automatic preparation guide](autonomous-topic-selection.md) describes the measured topic plan, default qualification reuse, and the preparation parameters. The snapshot CLI accepts its preparation receipt through `--preparation`.
+
 The CLI returns `empty`, `attribution`, `propagation` and `both` rankings, alongside each branch decision and its evidence references. A previously qualified decision takes precedence within its branch. Use `--prior` to pass the saved `attribution` and `propagation` decisions for that case with the same initial order. Each decision has a `verdict`, `candidate`, `reason` and list of `references`.
 
 If the branches support different candidates, the final JSON includes an `explanation` with status `conflicting_branch_support`. It records each branch's candidate, reason and evidence references, plus the resolution used for the combined ranking. The normal resolution retains the statistical order. When saved SREGym reference precedence determines the final order, the explanation records that resolution. A saved reference abstention for competing candidates is also surfaced when present, with the detail supplied by the saved decision.

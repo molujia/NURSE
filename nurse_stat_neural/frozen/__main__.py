@@ -4,7 +4,7 @@ from argparse import ArgumentParser
 import json
 from pathlib import Path
 
-from . import PROFILE_PATH, load_profile
+from . import decode_profile, load_profile
 from .composition import apply_reference_rankings
 from .protocol_evidence import load
 from .runtime import rank, read_pair
@@ -19,6 +19,7 @@ def main():
     parser.add_argument("--initial-order", type=Path, help="Reuse an already computed statistical ranking")
     parser.add_argument("--prior", type=Path, help="Qualified decisions from the reference evidence branches")
     parser.add_argument("--legacy-arms", type=Path, help="Integrated SREGym reference decisions by ablation")
+    parser.add_argument("--preparation", type=Path, help="Use the profiles qualified by the offline preparation report")
     args = parser.parse_args()
 
     candidates = load(args.candidates)
@@ -41,7 +42,17 @@ def main():
     if prior and (prior.get("scope", args.scope) != args.scope
                   or prior.get("rankings", {}).get("empty", initial) != initial):
         parser.error("Reference decisions must use the same scope and initial order")
-    rule, causal = load_profile(PROFILE_PATH)
+    if args.preparation:
+        from .prepare import load_preparation
+
+        profiles = load_preparation(args.preparation)["profiles"]
+        if args.legacy_arms and "sregym" not in profiles:
+            parser.error("The preparation has no registered SREGym reference")
+        if prior and not ({"sregym", "aiopslab"} & profiles.keys()):
+            parser.error("The preparation has no registered reference profile for prior decisions")
+        rule, causal = decode_profile(profiles["protocol"]) if "protocol" in profiles else (None, None)
+    else:
+        rule, causal = load_profile()
     reference, incident = read_pair(args.snapshot) if args.scope == "service" else (None, None)
     result = rank(args.case_id, initial, reference, incident, rule, causal, prior)
     if args.legacy_arms:

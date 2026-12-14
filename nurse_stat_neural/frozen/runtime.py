@@ -22,6 +22,8 @@ def insufficient(reason):
 
 
 def storage_decision(case, reference, active, candidates, rule, *, masked=False):
+    if rule is None:
+        return insufficient("no_qualified_attribution_profile")
     if reference is None or active is None:
         return insufficient("missing_storage_windows")
     old, new, covered = storage_evidence(reference, active, candidates, masked=masked)
@@ -38,6 +40,8 @@ def observations_for_rpc(items):
 
 
 def causal_decision(reference, active, candidates, causal):
+    if causal is None:
+        return insufficient("no_qualified_causal_profile")
     if reference is None or active is None:
         return insufficient("missing_rpc_windows")
     items = rpc_evidence(reference, active, candidates)

@@ -13,7 +13,10 @@ PROFILE_PATH = Path(__file__).with_name("profile.json")
 
 def load_profile(path=PROFILE_PATH):
     """Load the qualified protocol rules without fitting or provider calls."""
-    profile = load(path)
+    return decode_profile(load(path))
+
+
+def decode_profile(profile):
     attribution, propagation = profile["attribution"], profile["propagation"]
     payload = propagation["tables"]
     if payload.keys() != GRAPH.keys():
