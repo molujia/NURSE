@@ -8,6 +8,14 @@ NURSE ranks candidates using shifts and residuals in healthy and incident teleme
 
 Run the tests from the repository root with Python 3.12. The [snapshot replay guide](docs/frozen-localization.md) describes the input contract and the different requirements for statistical ranking and reference evidence.
 
+The [cold-start workflow](docs/cold-start-controls.md) plans matched controls from healthy observations, screens the returned evidence, and exports independently qualified configurations for new deployments.
+
+## Blind fault removal on SREGym
+
+The **2026-12-15 blind fault-removal freeze** adds a separate repair stage after deterministic localization. The repair model receives candidate ranks, sanitized differences between healthy and live configuration, and checks for business recovery. The evaluator keeps fault activation and ground truth outside the repair model's input.
+
+Eight of ten live cases passed diagnosis, fault removal, and business recovery. The evaluator restored the other two after the repair model failed to return a usable response. See the [experiment guide](experiments/sregym/blind_removal/README.md) and [aggregate results](benchmarks/sregym-blind-removal-20261215.json).
+
 ~~~bash
 python -B -m unittest discover -s tests
 python -B -m nurse_stat_neural.frozen --help

@@ -18,7 +18,6 @@ class RuntimePlan:
     attribution: tuple[AttributionRule, ...] = ()
     causal: CausalProfile | None = None
     bindings: tuple[SignalBinding, ...] = ()
-    log_margin: float = 0.1
 
 
 def attribution_decision(rules, normal, incident, candidates, covered):
@@ -47,7 +46,7 @@ def propagation_decision(plan, incident, candidates):
         if len(values) == 1:
             context[binding.variable] = next(iter(values))
             references.update(row.reference for row in matches)
-    return explain(plan.causal, context, candidates, log_margin=plan.log_margin, references=tuple(sorted(references)))
+    return explain(plan.causal, context, candidates, references=tuple(sorted(references)))
 
 
 def rank_evidence(case_id, initial, index, plan, *, reference, incident, normal_covered):

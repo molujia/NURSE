@@ -187,8 +187,7 @@ def profiles(blocks, params, *, development):
                         positive_subjects({"dependencies": catalog["masked_dependencies"]}, params)),
     ]
     attr = qualify_attribution(SIGNAL, controls, min_events=params["min_events"], min_observers=1)
-    plan = RuntimePlan((attr,), trained, tuple(SignalBinding(f"Y_{k}", OBSERVER, f"http_route_{k}") for k in ROUTE),
-                       params["log_margin"])
+    plan = RuntimePlan((attr,), trained, tuple(SignalBinding(f"Y_{k}", OBSERVER, f"http_route_{k}") for k in ROUTE))
     return plan
 
 

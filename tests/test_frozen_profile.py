@@ -4,6 +4,7 @@ from unittest.mock import patch
 from nurse_stat_neural.frozen import load_profile
 from nurse_stat_neural.frozen.composition import apply_reference_rankings
 from nurse_stat_neural.frozen.fusion import combined_service_ranking
+from nurse_stat_neural.frozen.nurse_unified_cbn import CausalProfile, explain
 from nurse_stat_neural.frozen.nurse_unified_evidence import Decision, EvidenceIndex, Verdict
 from nurse_stat_neural.frozen.nurse_unified_runtime import RuntimePlan, rank_evidence
 from nurse_stat_neural.frozen.runtime import rank
@@ -14,6 +15,19 @@ class FrozenProfileTests(unittest.TestCase):
     def test_statistical_fusion_accepts_both_component_orders(self):
         initial = ["caller", "peer"]
         self.assertEqual(combined_service_ranking(initial, initial, []), initial)
+
+    def test_cbn_selects_a_strict_likelihood_winner(self):
+        for likelihood, expected in ((0.500001, Verdict.SUPPORTED), (0.5, Verdict.INSUFFICIENT),
+                                     (0.499999, Verdict.REFUTED)):
+            with self.subTest(likelihood=likelihood):
+                profile = CausalProfile(
+                    {"treatment": (), "effect": ("treatment",)},
+                    {"effect": {(False,): {"p": 0.5}, (True,): {"p": likelihood}}},
+                    {"component": "treatment"}, {"treatment": ("effect",)}, ("qualification",),
+                )
+                result = explain(profile, {"effect": True}, ("component",), references=("observed",))
+                self.assertEqual(result.verdict, expected)
+                self.assertEqual(result.candidate, "component" if expected is Verdict.SUPPORTED else None)
 
     def test_frozen_profile_ranks_caller_and_peer_from_competing_rpc_explanations(self):
         rule, causal = load_profile()

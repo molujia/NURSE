@@ -1,7 +1,7 @@
 """Fit causal profiles from verified controls and rank competing root explanations."""
 
 from dataclasses import dataclass
-from math import isfinite, log, prod
+from math import isfinite, prod
 
 from .nurse_unified_evidence import Decision, Verdict
 from .nurse_vaccine_bn import WindowObservation, fit, validate_graph
@@ -125,10 +125,8 @@ def _intervention_likelihood(profile, values):
     return prod(terms)
 
 
-def explain(profile, context, candidates, *, log_margin, references):
-    """Score fixed, evidenced alternatives under the same context. Abstain on unknown rows."""
-    if log_margin <= 0:
-        raise ValueError("A positive margin is required")
+def explain(profile, context, candidates, *, references):
+    """Select the unique highest likelihood among the evidenced alternatives."""
     sources = set(profile.effects)
     if set(context) != set(profile.graph) - sources or any(type(value) is not bool for value in context.values()):
         return Decision(Verdict.INSUFFICIENT, None, "missing_decision_time_context")
@@ -151,10 +149,10 @@ def explain(profile, context, candidates, *, log_margin, references):
         return Decision(Verdict.INSUFFICIENT, None, "unqualified_parent_context")
     ordered = sorted(alternatives, key=lambda item: item[1], reverse=True)
     (candidate, best), (_, runner_up) = ordered[:2]
+    if best == runner_up:
+        return Decision(Verdict.INSUFFICIENT, None, "competing_explanations")
     if candidate is None:
         return Decision(Verdict.REFUTED, None, "untreated_explanation_preferred")
-    if log(best) - log(runner_up) < log_margin:
-        return Decision(Verdict.INSUFFICIENT, None, "competing_explanations")
     return Decision(Verdict.SUPPORTED, candidate, "unique_supported_intervention_explanation", tuple(sorted(references)))
 
 

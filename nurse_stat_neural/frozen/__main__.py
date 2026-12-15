@@ -20,7 +20,13 @@ def main():
     parser.add_argument("--prior", type=Path, help="Qualified decisions from the reference evidence branches")
     parser.add_argument("--legacy-arms", type=Path, help="Integrated SREGym reference decisions by ablation")
     parser.add_argument("--preparation", type=Path, help="Use the profiles qualified by the offline preparation report")
+    parser.add_argument("--startup-profile", type=Path, help="Use a published cold-start profile")
+    parser.add_argument("--observations", type=Path, help="Normalized deployment-scoped evidence for a startup profile")
     args = parser.parse_args()
+    if args.startup_profile and (args.preparation or args.prior or args.legacy_arms):
+        parser.error("Select either the startup profile or the reference evidence inputs")
+    if args.observations and not args.startup_profile:
+        parser.error("--observations requires --startup-profile")
 
     candidates = load(args.candidates)
     if (not isinstance(candidates, list) or not candidates
@@ -37,6 +43,14 @@ def main():
         from .initial import calibrated_initial
 
         initial = calibrated_initial(args.snapshot, args.scope, candidates)
+
+    if args.startup_profile:
+        from .startup_runtime import startup_rank
+
+        result = startup_rank(load(args.startup_profile), args.case_id, initial,
+                              load(args.observations) if args.observations else None)
+        print(json.dumps(result | {"scope": args.scope}, allow_nan=False))
+        return
 
     prior = load(args.prior) if args.prior else None
     if prior and (prior.get("scope", args.scope) != args.scope

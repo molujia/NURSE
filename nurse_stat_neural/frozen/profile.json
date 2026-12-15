@@ -4,7 +4,6 @@
       "choice": "balance",
       "model": "deepseek-flash",
       "parameters": {
-        "log_margin": 0.15,
         "min_events": 3,
         "rate": 0.2
       }
@@ -13,7 +12,6 @@
       "choice": "conservative",
       "model": "gpt-5.4-mini-2026-03-17",
       "parameters": {
-        "log_margin": 0.25,
         "min_events": 4,
         "rate": 0.3
       }
@@ -42,7 +40,6 @@
         "Y_terminal"
       ]
     },
-    "margin": 0.1,
     "references": [
       "2e0352b4686e3fb47fda559dbd77fd389e4d08dba41c743d1a3776996f7d6906",
       "4a322801d06001e629e3dbe92656d85636f9d048cfa8bceb70f02e85c2346f7b",

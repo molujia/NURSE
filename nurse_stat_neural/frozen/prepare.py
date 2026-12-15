@@ -10,7 +10,7 @@ from . import PROFILE_PATH
 from .nurse_vaccine_bn import loggable_tables
 from .observation_statistics import TopicPolicy, call_inventory, select_topics
 from .protocol_evidence import load, rpc_evidence, window
-from .runtime import LOG_MARGIN, compatible_window, qualification
+from .runtime import compatible_window, qualification
 
 
 REFERENCE_PATH = Path(__file__).with_name("sregym-reference.json")
@@ -63,8 +63,11 @@ def registered_defaults(directory):
         else:
             accepted = load(directory / "calibration-05-qualified.json")["accepted"]
             options = core["aiopslab_reference_options"]
-            if any(accepted[row["choice"]]["parameters"] != row["parameters"] for row in options.values()):
-                raise ValueError("The shipped AIOpsLab defaults differ from their source receipt")
+            for row in options.values():
+                saved = accepted[row["choice"]]["parameters"]
+                active = {name: value for name, value in saved.items() if name != "log_margin"}
+                if active != row["parameters"]:
+                    raise ValueError("The shipped AIOpsLab defaults differ from their source receipt")
             defaults[component] = options
         provenance[component] = {"origin": "registered_qualification", "receipts": observed,
                                  "profile_sha256": _observation_hash(defaults[component])}
@@ -97,7 +100,7 @@ def _requalify_protocol(directory, edge):
     attr, causal, heldback = qualification(directory, {"caller": caller, "peer": peer})
     return {
         "attribution": asdict(attr),
-        "propagation": {"effects": causal.effects, "margin": LOG_MARGIN, "references": causal.references,
+        "propagation": {"effects": causal.effects, "references": causal.references,
                         "sources": causal.sources, "tables": loggable_tables(causal.graph, causal.tables)},
     }, {"origin": "requalified_controls", "call": [caller, peer, "grpc", *operation],
         "held_back_controls": heldback}

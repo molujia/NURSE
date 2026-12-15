@@ -5,7 +5,7 @@ from pathlib import Path
 from .nurse_unified_cbn import CausalProfile
 from .nurse_unified_evidence import AttributionRule
 from .protocol_evidence import load
-from .runtime import EFFECTS, GRAPH, LOG_MARGIN, SIGNAL
+from .runtime import EFFECTS, GRAPH, SIGNAL
 
 
 PROFILE_PATH = Path(__file__).with_name("profile.json")
@@ -23,8 +23,7 @@ def decode_profile(profile):
         raise ValueError("The frozen graph has different variables")
     graph = {name: tuple(payload[name]["parents"]) for name in GRAPH}
     effects = {name: tuple(labels) for name, labels in propagation["effects"].items()}
-    if (graph != GRAPH or propagation["margin"] != LOG_MARGIN
-            or attribution["signal"] != SIGNAL or effects != EFFECTS):
+    if graph != GRAPH or attribution["signal"] != SIGNAL or effects != EFFECTS:
         raise ValueError("The profile differs from the frozen runtime contract")
     tables = {
         name: {tuple(state["parent_values"]): {k: v for k, v in state.items() if k != "parent_values"}

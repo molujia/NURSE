@@ -24,7 +24,7 @@ For protocol evidence, the observation directory supplies the following files fo
 | `{phase}-pods.json` | Pod name to service, Pod UID and namespace |
 | `{phase}-logs.jsonl` | Log records with service, UID, timestamp and message |
 
-The parser keeps spans that complete in the selected window, deduplicates them by trace and span ID, and checks consistent Pod identity. Attribution requires repeated protocol-specific storage rejection and a unique covered callee. The CBN compares caller transport changes with terminal errors at the peer. Missing windows or unresolved competing explanations cause the new branches to abstain.
+The parser keeps spans that complete in the selected window, deduplicates them by trace and span ID, and checks consistent Pod identity. Attribution requires repeated protocol-specific storage rejection and a unique covered callee. The CBN compares caller transport changes with terminal errors at the peer and selects a cause when it has a strictly higher likelihood than every other explanation, including the sham. Missing windows or tied explanations cause the CBN branch to abstain.
 
 ## Reference evidence and evaluation
 

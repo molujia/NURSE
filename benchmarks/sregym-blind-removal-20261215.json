@@ -1,0 +1,24 @@
+{
+  "freeze": "2026-12-15",
+  "benchmark": "SREGym",
+  "evaluation": "Online blind fault removal",
+  "cohort_size": 10,
+  "effective_injections": 10,
+  "strict_diagnosis_correct": 8,
+  "strict_fault_removed": 8,
+  "strict_business_recovery": 8,
+  "strict_end_to_end": 8,
+  "controller_cleanup_used": 2,
+  "independent_recovery_after_agent_or_controller_cleanup": 10,
+  "model_and_independent_recovery_decision_agreement": 9,
+  "trial_errors": 0,
+  "validated_model_input_bundles": 20,
+  "evidence_artifacts_matched_on_runner_and_pvc": 50,
+  "isolation_checks": {
+    "direct_network_denied": true,
+    "filesystem_denied": true
+  },
+  "mean_seconds_with_failures_capped_at_900": 518.97531645298,
+  "runtime_archive_sha256": "8a670c1a2e6dd382072e097c7edf5d9a548394a864be9ff78e5079c353ac35f2",
+  "verified_evaluation_summary_sha256": "115e940dd7a2466ec2985bf5d842f255bc28ce8ca0648a36867d8f72e7d974ee"
+}

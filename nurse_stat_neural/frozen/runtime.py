@@ -14,7 +14,6 @@ SIGNAL = "typed_store_rejection"
 TREATMENTS = {"D_caller": ("caller",), "D_peer": ("peer",)}
 GRAPH = {**dict.fromkeys(TREATMENTS, ()), **dict.fromkeys(("Y_failure", "Y_drift", "Y_terminal"), tuple(TREATMENTS))}
 EFFECTS = {"D_caller": ("Y_failure", "Y_drift"), "D_peer": ("Y_failure", "Y_terminal")}
-LOG_MARGIN = 0.1
 
 
 def insufficient(reason):
@@ -47,8 +46,7 @@ def causal_decision(reference, active, candidates, causal):
     items = rpc_evidence(reference, active, candidates)
     decisions = []
     for row in items:
-        result = explain(causal, observations_for_rpc((row,)), ("caller", "peer"), log_margin=LOG_MARGIN,
-                         references=row.references)
+        result = explain(causal, observations_for_rpc((row,)), ("caller", "peer"), references=row.references)
         if result.verdict == Verdict.SUPPORTED:
             decisions.append(replace(result, candidate={"caller": row.caller, "peer": row.peer}[result.candidate]))
     names = {decision.candidate for decision in decisions}
