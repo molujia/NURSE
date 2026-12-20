@@ -1,0 +1,213 @@
+{
+  "historical_rule_profile": {
+    "base_dependency_weight": 1.0,
+    "engine_mode": "paths",
+    "priors": {
+      "health": {
+        "replaced": {
+          "likelihood_ratio": 258.0,
+          "nonroot": 0,
+          "p_if_other": 0.001937984496124031,
+          "p_if_root": 0.5,
+          "root": 9
+        }
+      },
+      "path": {
+        "outgoing_only": {
+          "evidence_role": "verified_symptom",
+          "likelihood_ratio": 0.39712918660287083
+        },
+        "unanswered": {
+          "likelihood_ratio": 164.8181818181818,
+          "nonroot": 0,
+          "p_if_other": 0.0019305019305019305,
+          "p_if_root": 0.3181818181818182,
+          "root": 6
+        }
+      },
+      "typed": {
+        "True": {
+          "likelihood_ratio": 171.33333333333331,
+          "nonroot": 0,
+          "p_if_other": 0.0019455252918287938,
+          "p_if_root": 0.3333333333333333,
+          "root": 5
+        }
+      }
+    },
+    "rule_registry": [
+      "typed",
+      "path",
+      "health"
+    ]
+  },
+  "qualified": {
+    "attribution": [
+      {
+        "min_events": 6,
+        "min_events_per_observer": 3,
+        "min_observers": 2,
+        "qualification_refs": [
+          "f5725d11a6f28422b8a011da7bc49ddb705dd085f161c24d152f578d7be36a43",
+          "fe36b3b27998813e35f735523d946efee4bf998782761a632ee1f8a60a582ab5",
+          "f5725d11a6f28422b8a011da7bc49ddb705dd085f161c24d152f578d7be36a43#mask-identity"
+        ],
+        "signal": "database_route_rejection"
+      }
+    ],
+    "bindings": [
+      {
+        "observer": "frontend",
+        "signal": "caller_failure",
+        "variable": "caller_failure"
+      },
+      {
+        "observer": "frontend",
+        "signal": "caller_turnover",
+        "variable": "caller_turnover"
+      },
+      {
+        "observer": "product-catalog",
+        "signal": "catalog_turnover",
+        "variable": "catalog_turnover"
+      }
+    ],
+    "causal": {
+      "effects": {
+        "alternative_change": [
+          "caller_failure"
+        ],
+        "target_change": [
+          "caller_failure"
+        ]
+      },
+      "graph": [
+        [
+          "target_change",
+          []
+        ],
+        [
+          "alternative_change",
+          []
+        ],
+        [
+          "caller_failure",
+          [
+            "target_change",
+            "alternative_change"
+          ]
+        ],
+        [
+          "catalog_turnover",
+          [
+            "target_change"
+          ]
+        ],
+        [
+          "caller_turnover",
+          [
+            "alternative_change"
+          ]
+        ]
+      ],
+      "references": [
+        "8ed34db1ef0cdae56063de74194cbc0630bb08387528dfe65b8bb8f104bf0583",
+        "a5df87f9d25d049f0c08d2183d3d69c174a298be6727cc136499aa3f0f636a3a",
+        "b3e67e5007bc81b17266c8c8dfe93c1944f4ffbd0b1f3b35eb9f01dfa8928e23",
+        "bc36d147c1882b170643c807f4e8bf3efec7571e2840aa47055e15dc90335ba1",
+        "c392adf697260c0e6a71f38646fc80d4a0a965224c7faec649879b8b3915c7d0",
+        "e2218ecdec1abe43d5f45ebab20860a7679585d1071a19d1b1f5e52ab5737f2f"
+      ],
+      "sources": {
+        "frontend": "alternative_change",
+        "product-catalog": "target_change"
+      },
+      "tables": {
+        "alternative_change": [
+          {
+            "blocks": 2,
+            "p": 0.125,
+            "parent_values": [],
+            "windows": 6
+          }
+        ],
+        "caller_failure": [
+          {
+            "blocks": 2,
+            "p": 0.16666666666666666,
+            "parent_values": [
+              false,
+              false
+            ],
+            "windows": 4
+          },
+          {
+            "blocks": 2,
+            "p": 0.75,
+            "parent_values": [
+              false,
+              true
+            ],
+            "windows": 2
+          },
+          {
+            "blocks": 2,
+            "p": 0.75,
+            "parent_values": [
+              true,
+              false
+            ],
+            "windows": 2
+          }
+        ],
+        "caller_turnover": [
+          {
+            "blocks": 2,
+            "p": 0.125,
+            "parent_values": [
+              false
+            ],
+            "windows": 6
+          },
+          {
+            "blocks": 2,
+            "p": 0.75,
+            "parent_values": [
+              true
+            ],
+            "windows": 2
+          }
+        ],
+        "catalog_turnover": [
+          {
+            "blocks": 2,
+            "p": 0.125,
+            "parent_values": [
+              false
+            ],
+            "windows": 6
+          },
+          {
+            "blocks": 2,
+            "p": 0.75,
+            "parent_values": [
+              true
+            ],
+            "windows": 2
+          }
+        ],
+        "target_change": [
+          {
+            "blocks": 2,
+            "p": 0.125,
+            "parent_values": [],
+            "windows": 6
+          }
+        ]
+      }
+    },
+    "scope": "SREGym control-qualified deterministic reference"
+  },
+  "reference_sha256": "02bbb43a58ea96f9bc1313a8b7d4260af5f2db3569a7a4c0f32defd9a8c31505",
+  "rule_bundle_sha256": "b8945cf69bad655443d71706dc6ff1376f65e9d86b79be70df127904b01319be"
+}

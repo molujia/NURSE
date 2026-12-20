@@ -27,6 +27,26 @@ INSTRUCTIONS = {
         "Suggest checks worth replaying against separately verified incidents. Return JSON with "
         "'suggestions' as a list of supplied test IDs. No reclassification or ground truth."
     ),
+    "startup_statistics": (
+        "Interpret the measured false activation and coverage in disjoint healthy windows. "
+        "Identify cases where measurement noise or missing data could mislead attribution or propagation. "
+        "Return {'notes': {check_id: note}} using only supplied IDs. No changes to thresholds or case eligibility."
+    ),
+    "startup_attribution": (
+        "For observed dependency signals, propose the competing explanations that could cause a caller to report "
+        "a fault about a different component. Describe the expected results of true-target, alternate, sham and "
+        "identity-masked controls. Return {'notes': {mechanism_id: note}} using the supplied IDs."
+    ),
+    "startup_propagation": (
+        "For observed relationships, propose competing causal directions and which observed effects would distinguish "
+        "them after a registered intervention. Include sham and recovery predictions. "
+        "Return {'notes': {mechanism_id: note}} using the supplied IDs."
+    ),
+    "startup_review": (
+        "Explain the screened development evidence, including plausible competing hypotheses and gaps. "
+        "Suggest what a follow-up contrast could distinguish using registered control types. "
+        "Return {'notes': {group_id: note}} using supplied IDs. Do not approve a rule or change a result."
+    ),
 }
 
 
