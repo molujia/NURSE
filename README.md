@@ -10,9 +10,9 @@ The evaluation uses three 120-case cohorts. The [NURSE release on Zenodo](https:
 
 | Benchmark and source | Cases | Composition | Dataset page |
 | --- | ---: | --- | --- |
-| [SREGym](https://github.com/SREGym/SREGym) | 120 | 96 service roots, 24 host roots · 15 s metric interval | [Zenodo](https://zenodo.org/records/25448409) |
-| [AIOpsLab](https://github.com/microsoft/AIOpsLab) | 120 | 96 service roots, 24 host roots · 5 s metric interval | [Zenodo](https://zenodo.org/records/25448409) |
-| [Train Ticket (RCAEval)](https://github.com/phamquiluan/RCAEval) | 120 | 90 RE2-TT cases and 30 RE3-TT cases | [Zenodo](https://zenodo.org/records/14590730) |
+| [SREGym](https://github.com/SREGym/SREGym) | 120 | 96 service roots, 24 host roots · 15 s metric interval | [SREGym snapshots (NURSE release)](https://zenodo.org/records/25448409) |
+| [AIOpsLab](https://github.com/microsoft/AIOpsLab) | 120 | 96 service roots, 24 host roots · 5 s metric interval | [AIOpsLab snapshots (NURSE release)](https://zenodo.org/records/25448409) |
+| [Train Ticket (RCAEval)](https://github.com/phamquiluan/RCAEval) | 120 | 90 RE2-TT cases and 30 RE3-TT cases | [Train Ticket datasets (RCAEval release)](https://zenodo.org/records/14590730) |
 
 ### SREGym and AIOpsLab
 
