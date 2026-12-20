@@ -35,6 +35,6 @@ def torcl(case, _source, clock):
         hit = np.where(exceeded.any(axis=0), np.argmax(exceeded, axis=0), np.inf)
         coincident = ((after[0] > np.quantile(before[0], 0.99, axis=0)) &
                      (after[2] > np.quantile(before[2], 0.99, axis=0))).mean(axis=0)
-        score = 0.4 * inverse_ranks(-hit) + 0.6 * inverse_ranks(total.sum(axis=0)) + 0.5 * inverse_ranks(coincident)
+        score = inverse_ranks(-hit) + inverse_ranks(total.sum(axis=0)) + inverse_ranks(coincident)
         ranking = rank(score, case.services)
     return ranking, {'source': 'paper_equations_1_to_13', 'binned_horizon_seconds': 120}
