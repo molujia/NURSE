@@ -8,11 +8,11 @@ NURSE localizes root causes in microservice incidents and preserves the evidence
 
 The evaluation uses three 120-case cohorts. The [NURSE release on Zenodo](https://zenodo.org/records/25448409) contains the SREGym and AIOpsLab snapshots. Train Ticket (TT) is distributed separately by [RCAEval](https://github.com/phamquiluan/RCAEval).
 
-| Benchmark and source | Cases | Composition | Download |
+| Benchmark and source | Cases | Composition | Dataset page |
 | --- | ---: | --- | --- |
-| [SREGym](https://github.com/SREGym/SREGym) | 120 | 96 service roots, 24 host roots · 15 s metric interval | [SREGym ZIP (671 MB)](https://zenodo.org/records/25448409/files/NURSE-SREGym-120-v1.zip?download=1) |
-| [AIOpsLab](https://github.com/microsoft/AIOpsLab) | 120 | 96 service roots, 24 host roots · 5 s metric interval | [AIOpsLab ZIP (652 MB)](https://zenodo.org/records/25448409/files/NURSE-AIOpsLab-120-v1.zip?download=1) |
-| [Train Ticket (RCAEval)](https://github.com/phamquiluan/RCAEval) | 120 | 90 RE2-TT cases and 30 RE3-TT cases | [RCAEval datasets](https://zenodo.org/records/14590730) |
+| [SREGym](https://github.com/SREGym/SREGym) | 120 | 96 service roots, 24 host roots · 15 s metric interval | [Zenodo](https://zenodo.org/records/25448409) |
+| [AIOpsLab](https://github.com/microsoft/AIOpsLab) | 120 | 96 service roots, 24 host roots · 5 s metric interval | [Zenodo](https://zenodo.org/records/25448409) |
+| [Train Ticket (RCAEval)](https://github.com/phamquiluan/RCAEval) | 120 | 90 RE2-TT cases and 30 RE3-TT cases | [Zenodo](https://zenodo.org/records/14590730) |
 
 ### SREGym and AIOpsLab
 
