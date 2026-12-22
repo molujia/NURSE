@@ -1,7 +1,12 @@
+import json
 import unittest
-from unittest.mock import patch
+from contextlib import redirect_stdout
+from io import StringIO
+from pathlib import Path
+from unittest.mock import Mock, patch
 
 from nurse_stat_neural.frozen import load_profile
+from nurse_stat_neural.frozen import __main__ as cli
 from nurse_stat_neural.frozen.composition import apply_reference_rankings
 from nurse_stat_neural.frozen.fusion import combined_service_ranking
 from nurse_stat_neural.frozen.nurse_unified_cbn import CausalProfile, explain
@@ -12,6 +17,25 @@ from test_protocol_evidence import frame, rpc_events
 
 
 class FrozenProfileTests(unittest.TestCase):
+    def test_snapshot_cli_uses_the_same_initial_scorer_for_both_scopes(self):
+        for scope in ("service", "node"):
+            with self.subTest(scope=scope):
+                candidates = ["a", "b"]
+                scorer = Mock()
+                scorer.calibrated_initial.return_value = ["b", "a"]
+                argv = ["frozen", "--snapshot", "observations", "--case-id", "case",
+                        "--scope", scope, "--candidates", "names.json"]
+                with (
+                    patch("sys.argv", argv),
+                    patch.dict("sys.modules", {"nurse_stat_neural.frozen.initial": scorer}),
+                    patch.object(cli, "load", return_value=candidates),
+                    patch.object(cli, "read_pair", return_value=(None, None)),
+                    redirect_stdout(StringIO()) as output,
+                ):
+                    cli.main()
+                scorer.calibrated_initial.assert_called_once_with(Path("observations"), scope, candidates)
+                self.assertEqual(json.loads(output.getvalue())["rankings"]["empty"], ["b", "a"])
+
     def test_statistical_fusion_accepts_both_component_orders(self):
         initial = ["caller", "peer"]
         self.assertEqual(combined_service_ranking(initial, initial, []), initial)

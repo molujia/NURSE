@@ -13,7 +13,11 @@ python -B -m nurse_stat_neural.frozen \
   --scope service --candidates /path/to/candidates.json
 ```
 
-The candidate file is a JSON array of unique eligible names. For host localization, use `--scope node` and the eligible host inventory. The initial scorer uses the observed metrics, logs and traces with their recorded healthy and incident boundaries. Pass `--initial-order /path/to/initial.json` to reuse a ranking that covers precisely that inventory.
+The candidate file is a JSON array of unique eligible names. For host localization, use `--scope node` and the eligible host inventory.
+
+The frozen scorer computes every initial ranking through [`initial.calibrated_initial`](../nurse_stat_neural/frozen/initial.py). For services it combines the statistical ranking with multimodal residuals. For hosts it scores node telemetry. The evidence branches use the same initial ranking for all four comparisons.
+
+For evidence-only replay, pass `--initial-order /path/to/initial.json` to reuse the saved order from `rankings.empty`. This skips scoring and checks that the supplied list contains each eligible candidate exactly once.
 
 For protocol evidence, the observation directory supplies the following files for both the `normal` and `incident` prefixes.
 

@@ -1,4 +1,4 @@
-"""Run both evidence branches using the shared decision-time observation index."""
+"""Apply both evidence branches to a supplied ranking and observation index."""
 
 from dataclasses import dataclass
 
@@ -58,13 +58,3 @@ def rank_evidence(case_id, initial, index, plan, *, reference, incident, normal_
     return assemble_ranking(initial, attribution, propagation) | {
         "attribution": attribution, "propagation": propagation,
     }
-
-
-def evaluate_case(case_id, case, index, plan, *, normal_covered):
-    """Score all arms with one eligible set and one authoritative cutoff."""
-    from .nurse_unified_initial import initial_ranking
-
-    initial = initial_ranking(case)
-    return {"initial": initial} | rank_evidence(case_id, initial["ranking"], index, plan,
-                                                 reference=(case.normal_start, case.normal_end),
-                                                 incident=(case.anchor, case.end), normal_covered=normal_covered)
