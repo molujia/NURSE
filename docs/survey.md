@@ -57,6 +57,32 @@ Are there any other factors that have limited your adoption or use of academic A
 
 Please specify \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
 
+## Detailed Survey Results
+
+We surveyed 30 practitioners about 17 barriers to adopting academic AIOps tools. We classified a barrier as a *main concern* for a respondent if its rating exceeded that respondent's mean rating across all 17 items. Multiple barriers could qualify for each respondent.
+
+The following table ranks the barriers by the number of respondents who identified each as a main concern. Percentages indicate how widely each concern was shared among the 30 respondents. The final five columns report the distribution of ratings on a five-point Likert scale, ranging from 1 (Not a barrier) to 5 (Very major barrier).
+
+| Rank | ID | Factor | Barrier to Adoption | Main Concern (n) | Percentage | Mean | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | C1 | Verifiability | Difficulty verifying whether tool outputs are trustworthy | 25 | 83.3% | 4.00 | 0 | 1 | 8 | 11 | 10 |
+| 2 | C2 | Maintainability | Difficulty debugging or modifying the tool | 20 | 66.7% | 3.80 | 0 | 3 | 10 | 7 | 10 |
+| 3 | C0 | Accuracy | Insufficient accuracy of tool outputs | 19 | 63.3% | 3.63 | 2 | 3 | 9 | 6 | 10 |
+| 4 | C6 | Actionability | Insufficient guidance for subsequent troubleshooting or remediation | 17 | 56.7% | 3.47 | 1 | 3 | 12 | 9 | 5 |
+| 5 | C9 | Integrability | Difficulty integrating the tool into existing operational workflows | 16 | 53.3% | 3.07 | 3 | 6 | 8 | 12 | 1 |
+| 5 | C11 | Security and Privacy | Risks to the security and privacy of production systems and data | 16 | 53.3% | 3.30 | 1 | 8 | 8 | 7 | 6 |
+| 7 | C5 | Robustness | Unreliable performance under changing environmental conditions | 15 | 50.0% | 3.30 | 1 | 8 | 7 | 9 | 5 |
+| 8 | C3 | Usability | High effort required to learn and use the tool | 14 | 46.7% | 3.07 | 3 | 9 | 6 | 7 | 5 |
+| 9 | C10 | Safety | Risk of causing or exacerbating production incidents | 13 | 43.3% | 3.13 | 1 | 6 | 13 | 8 | 2 |
+| 9 | C12 | Reproducibility | Difficulty reproducing the performance reported in academic studies | 13 | 43.3% | 3.00 | 2 | 10 | 7 | 8 | 3 |
+| 9 | C14 | Cost-effectiveness | Insufficient practical benefits relative to adoption costs | 13 | 43.3% | 2.93 | 4 | 5 | 12 | 7 | 2 |
+| 12 | C15 | Accountability | Unclear responsibility for adverse outcomes | 12 | 40.0% | 3.07 | 2 | 6 | 13 | 6 | 3 |
+| 13 | C4 | Applicability | Mismatch between supported scenarios and practical needs | 11 | 36.7% | 2.97 | 4 | 5 | 11 | 8 | 2 |
+| 14 | C13 | Sustainability | Lack of long-term maintenance or technical support | 10 | 33.3% | 2.70 | 4 | 9 | 10 | 6 | 1 |
+| 15 | C8 | Operational Cost | High resource or financial costs of running the tool | 9 | 30.0% | 2.83 | 3 | 9 | 10 | 6 | 2 |
+| 16 | C7 | Efficiency | Excessive waiting time for results | 8 | 26.7% | 2.67 | 4 | 8 | 13 | 4 | 1 |
+| 17 | C16 | Awareness | Lack of awareness of available academic AIOps tools | 7 | 23.3% | 2.43 | 7 | 9 | 9 | 4 | 1 |
+
 ## Survey findings
 
 We surveyed 30 practitioners to understand why academic AIOps tools see limited use and why practitioners may hesitate to adopt them. The table lists the three most frequently reported concerns.
